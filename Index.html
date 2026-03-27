@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelacak HP</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#111;
+    color:white;
+}
+button{
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background:#00c853;
+    color:white;
+    cursor:pointer;
+}
+#map{
+    margin-top:20px;
+    width:90%;
+    height:300px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📍 Pelacak HP Sederhana</h2>
+<p>Klik untuk mengetahui lokasi perangkat</p>
+
+<button onclick="getLocation()">Lacak Sekarang</button>
+
+<p id="status"></p>
+<p id="coords"></p>
+
+<iframe id="map"></iframe>
+
+<script>
+function getLocation(){
+    let status = document.getElementById("status");
+    let coords = document.getElementById("coords");
+    let map = document.getElementById("map");
+
+    if(navigator.geolocation){
+        status.innerHTML = "⏳ Mendeteksi lokasi...";
+
+        navigator.geolocation.getCurrentPosition(
+            function(position){
+                let lat = position.coords.latitude;
+                let lon = position.coords.longitude;
+
+                coords.innerHTML = 
+                "Latitude: " + lat + "<br>Longitude: " + lon;
+
+                status.innerHTML = "✅ Lokasi ditemukan";
+
+                map.src = `https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+            },
+            function(){
+                status.innerHTML = "❌ Gagal mengambil lokasi";
+            }
+        );
+
+    }else{
+        status.innerHTML = "❌ Browser tidak support GPS";
+    }
+}
+</script>
+
+</body>
+</html>
